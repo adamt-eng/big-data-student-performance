@@ -1,0 +1,196 @@
+
+> student_data <- read.csv("data/raw/student-por.csv", sep = ";", na.strings = "", header = TRUE)
+
+> dim(student_data)
+[1] 649  33
+
+> names(student_data)
+ [1] "school"     "sex"        "age"        "address"    "famsize"   
+ [6] "Pstatus"    "Medu"       "Fedu"       "Mjob"       "Fjob"      
+[11] "reason"     "guardian"   "traveltime" "studytime"  "failures"  
+[16] "schoolsup"  "famsup"     "paid"       "activities" "nursery"   
+[21] "higher"     "internet"   "romantic"   "famrel"     "freetime"  
+[26] "goout"      "Dalc"       "Walc"       "health"     "absences"  
+[31] "G1"         "G2"         "G3"        
+
+> str(student_data)
+'data.frame':	649 obs. of  33 variables:
+ $ school    : chr  "GP" "GP" "GP" "GP" ...
+ $ sex       : chr  "F" "F" "F" "F" ...
+ $ age       : int  18 17 15 15 16 16 16 17 15 15 ...
+ $ address   : chr  "U" "U" "U" "U" ...
+ $ famsize   : chr  "GT3" "GT3" "LE3" "GT3" ...
+ $ Pstatus   : chr  "A" "T" "T" "T" ...
+ $ Medu      : int  4 1 1 4 3 4 2 4 3 3 ...
+ $ Fedu      : int  4 1 1 2 3 3 2 4 2 4 ...
+ $ Mjob      : chr  "at_home" "at_home" "at_home" "health" ...
+ $ Fjob      : chr  "teacher" "other" "other" "services" ...
+ $ reason    : chr  "course" "course" "other" "home" ...
+ $ guardian  : chr  "mother" "father" "mother" "mother" ...
+ $ traveltime: int  2 1 1 1 1 1 1 2 1 1 ...
+ $ studytime : int  2 2 2 3 2 2 2 2 2 2 ...
+ $ failures  : int  0 0 0 0 0 0 0 0 0 0 ...
+ $ schoolsup : chr  "yes" "no" "yes" "no" ...
+ $ famsup    : chr  "no" "yes" "no" "yes" ...
+ $ paid      : chr  "no" "no" "no" "no" ...
+ $ activities: chr  "no" "no" "no" "yes" ...
+ $ nursery   : chr  "yes" "no" "yes" "yes" ...
+ $ higher    : chr  "yes" "yes" "yes" "yes" ...
+ $ internet  : chr  "no" "yes" "yes" "yes" ...
+ $ romantic  : chr  "no" "no" "no" "yes" ...
+ $ famrel    : int  4 5 4 3 4 5 4 4 4 5 ...
+ $ freetime  : int  3 3 3 2 3 4 4 1 2 5 ...
+ $ goout     : int  4 3 2 2 2 2 4 4 2 1 ...
+ $ Dalc      : int  1 1 2 1 1 1 1 1 1 1 ...
+ $ Walc      : int  1 1 3 1 2 2 1 1 1 1 ...
+ $ health    : int  3 3 3 5 5 5 3 1 1 5 ...
+ $ absences  : int  4 2 6 0 0 6 0 2 0 0 ...
+ $ G1        : int  0 9 12 14 11 12 13 10 15 12 ...
+ $ G2        : int  11 11 13 14 13 12 12 13 16 12 ...
+ $ G3        : int  11 11 12 14 13 13 13 13 17 13 ...
+
+> summary(student_data)
+       school           sex           age             address   
+ Length   :649   Length   :649   Min.   :15.00   Length   :649  
+ N.unique :  2   N.unique :  2   1st Qu.:16.00   N.unique :  2  
+ N.blank  :  0   N.blank  :  0   Median :17.00   N.blank  :  0  
+ Min.nchar:  2   Min.nchar:  1   Mean   :16.74   Min.nchar:  1  
+ Max.nchar:  2   Max.nchar:  1   3rd Qu.:18.00   Max.nchar:  1  
+                                 Max.   :22.00                  
+      famsize         Pstatus         Medu            Fedu      
+ Length   :649   Length   :649   Min.   :0.000   Min.   :0.000  
+ N.unique :  2   N.unique :  2   1st Qu.:2.000   1st Qu.:1.000  
+ N.blank  :  0   N.blank  :  0   Median :2.000   Median :2.000  
+ Min.nchar:  3   Min.nchar:  1   Mean   :2.515   Mean   :2.307  
+ Max.nchar:  3   Max.nchar:  1   3rd Qu.:4.000   3rd Qu.:3.000  
+                                 Max.   :4.000   Max.   :4.000  
+        Mjob            Fjob           reason         guardian  
+ Length   :649   Length   :649   Length   :649   Length   :649  
+ N.unique :  5   N.unique :  5   N.unique :  4   N.unique :  3  
+ N.blank  :  0   N.blank  :  0   N.blank  :  0   N.blank  :  0  
+ Min.nchar:  5   Min.nchar:  5   Min.nchar:  4   Min.nchar:  5  
+ Max.nchar:  8   Max.nchar:  8   Max.nchar: 10   Max.nchar:  6  
+                                                                
+   traveltime      studytime        failures          schoolsup  
+ Min.   :1.000   Min.   :1.000   Min.   :0.0000   Length   :649  
+ 1st Qu.:1.000   1st Qu.:1.000   1st Qu.:0.0000   N.unique :  2  
+ Median :1.000   Median :2.000   Median :0.0000   N.blank  :  0  
+ Mean   :1.569   Mean   :1.931   Mean   :0.2219   Min.nchar:  2  
+ 3rd Qu.:2.000   3rd Qu.:2.000   3rd Qu.:0.0000   Max.nchar:  3  
+ Max.   :4.000   Max.   :4.000   Max.   :3.0000                  
+       famsup           paid         activities       nursery   
+ Length   :649   Length   :649   Length   :649   Length   :649  
+ N.unique :  2   N.unique :  2   N.unique :  2   N.unique :  2  
+ N.blank  :  0   N.blank  :  0   N.blank  :  0   N.blank  :  0  
+ Min.nchar:  2   Min.nchar:  2   Min.nchar:  2   Min.nchar:  2  
+ Max.nchar:  3   Max.nchar:  3   Max.nchar:  3   Max.nchar:  3  
+                                                                
+       higher         internet        romantic       famrel         freetime   
+ Length   :649   Length   :649   Length   :649   Min.   :1.000   Min.   :1.00  
+ N.unique :  2   N.unique :  2   N.unique :  2   1st Qu.:4.000   1st Qu.:3.00  
+ N.blank  :  0   N.blank  :  0   N.blank  :  0   Median :4.000   Median :3.00  
+ Min.nchar:  2   Min.nchar:  2   Min.nchar:  2   Mean   :3.931   Mean   :3.18  
+ Max.nchar:  3   Max.nchar:  3   Max.nchar:  3   3rd Qu.:5.000   3rd Qu.:4.00  
+                                                 Max.   :5.000   Max.   :5.00  
+     goout            Dalc            Walc          health     
+ Min.   :1.000   Min.   :1.000   Min.   :1.00   Min.   :1.000  
+ 1st Qu.:2.000   1st Qu.:1.000   1st Qu.:1.00   1st Qu.:2.000  
+ Median :3.000   Median :1.000   Median :2.00   Median :4.000  
+ Mean   :3.185   Mean   :1.502   Mean   :2.28   Mean   :3.536  
+ 3rd Qu.:4.000   3rd Qu.:2.000   3rd Qu.:3.00   3rd Qu.:5.000  
+ Max.   :5.000   Max.   :5.000   Max.   :5.00   Max.   :5.000  
+    absences            G1             G2              G3       
+ Min.   : 0.000   Min.   : 0.0   Min.   : 0.00   Min.   : 0.00  
+ 1st Qu.: 0.000   1st Qu.:10.0   1st Qu.:10.00   1st Qu.:10.00  
+ Median : 2.000   Median :11.0   Median :11.00   Median :12.00  
+ Mean   : 3.659   Mean   :11.4   Mean   :11.57   Mean   :11.91  
+ 3rd Qu.: 6.000   3rd Qu.:13.0   3rd Qu.:13.00   3rd Qu.:14.00  
+ Max.   :32.000   Max.   :19.0   Max.   :19.00   Max.   :19.00  
+
+> sum(is.na(student_data))
+[1] 0
+
+> range(student_data$age)
+[1] 15 22
+
+> range(student_data$absences)
+[1]  0 32
+
+> range(student_data$G1)
+[1]  0 19
+
+> range(student_data$G2)
+[1]  0 19
+
+> range(student_data$G3)
+[1]  0 19
+
+> yes_no_cols <- c("schoolsup", "famsup", "paid", "activities", "nursery", "higher", "internet", "romantic")
+
+> for (col in yes_no_cols)
++ {
++   print(col)
++   print(table(student_data[, col]))
++ }
+[1] "schoolsup"
+
+ no yes 
+581  68 
+[1] "famsup"
+
+ no yes 
+251 398 
+[1] "paid"
+
+ no yes 
+610  39 
+[1] "activities"
+
+ no yes 
+334 315 
+[1] "nursery"
+
+ no yes 
+128 521 
+[1] "higher"
+
+ no yes 
+ 69 580 
+[1] "internet"
+
+ no yes 
+151 498 
+[1] "romantic"
+
+ no yes 
+410 239 
+
+> zero_final <- student_data[student_data$G3 == 0 & student_data$G1 > 0, ]
+
+> nrow(zero_final)
+[1] 15
+
+> head(zero_final[, c("G1", "G2", "G3", "absences")], 10)
+    G1 G2 G3 absences
+164 11  9  0        0
+441  7  0  0        0
+520  8  7  0        0
+564  7  0  0        0
+568  4  0  0        0
+584  8  6  0        0
+587  8  8  0        0
+598  9  0  0        0
+604  5  0  0        0
+606  5  0  0        0
+
+> student_data$pass <- ifelse(student_data$G3 >= 10, "pass", "fail")
+
+> table(student_data$pass)
+
+fail pass 
+ 100  549 
+
+> write.csv(student_data, "data/student_performance_clean.csv", row.names = FALSE)
+
+> dim(student_data)
+[1] 649  34
