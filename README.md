@@ -18,3 +18,4 @@ https://archive.ics.uci.edu/dataset/320/student+performance
 | `plots/` | Charts produced by the scripts |
 | `outputs/` | Console output of each script |
 | `Big_Data_Student_Performance_Project.pdf` | Project documentation |
+| `Big_Data_Student_Performance_Project.pptx` | Presentation |
