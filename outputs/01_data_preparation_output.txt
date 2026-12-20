@@ -170,18 +170,29 @@
 > nrow(zero_final)
 [1] 15
 
-> head(zero_final[, c("G1", "G2", "G3", "absences")], 10)
-    G1 G2 G3 absences
-164 11  9  0        0
-441  7  0  0        0
-520  8  7  0        0
-564  7  0  0        0
-568  4  0  0        0
-584  8  6  0        0
-587  8  8  0        0
-598  9  0  0        0
-604  5  0  0        0
-606  5  0  0        0
+> zero_final[, c("G1", "G2", "G3", "absences", "failures")]
+    G1 G2 G3 absences failures
+164 11  9  0        0        2
+441  7  0  0        0        0
+520  8  7  0        0        0
+564  7  0  0        0        1
+568  4  0  0        0        1
+584  8  6  0        0        1
+587  8  8  0        0        0
+598  9  0  0        0        1
+604  5  0  0        0        0
+606  5  0  0        0        1
+611  8  0  0        0        3
+627  7  5  0        0        0
+638  7  7  0        0        0
+640  5  8  0        0        1
+641  7  7  0        0        1
+
+> sum(zero_final$G2 == 0)
+[1] 7
+
+> sum(student_data$absences == 0)
+[1] 244
 
 > student_data$pass <- ifelse(student_data$G3 >= 10, "pass", "fail")
 

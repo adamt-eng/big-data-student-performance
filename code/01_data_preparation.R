@@ -23,7 +23,9 @@ for (col in yes_no_cols)
 
 zero_final <- student_data[student_data$G3 == 0 & student_data$G1 > 0, ]
 nrow(zero_final)
-head(zero_final[, c("G1", "G2", "G3", "absences")], 10)
+zero_final[, c("G1", "G2", "G3", "absences", "failures")]
+sum(zero_final$G2 == 0)
+sum(student_data$absences == 0)
 
 student_data$pass <- ifelse(student_data$G3 >= 10, "pass", "fail")
 table(student_data$pass)
